@@ -73,13 +73,13 @@
    "sub": "with Playback and Hangar",
    "desc": "Logs every flight by itself, with an accurate landing rate, landing replays, the Logbook site and Share my flight.",
    "status": "available",
-   "version": "4.13",
-   "date": "2026-11-23",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.13/Logbook-4.13.zip",
-   "sha256": "386510abe0d14f8056b545cdc951c263495cedfe574d74637dc0b475a9e4c976",
-   "size": 13828364,
+   "version": "4.14",
+   "date": "2026-12-03",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.14/Logbook-4.14.zip",
+   "sha256": "a6002d9be6c275d12386eea0dc97d40fa906e44db692783b54f0ed3dc5dbda8a",
+   "size": 13831744,
    "notes": [
-    "A moment when the sim stutters and looks like the main menu no longer shows as In the menus (in Squawk and on the share page) or stops your hours: Logbook waits 20 seconds first, as it already did before closing a flight."
+    "The route map on the Logbook page is easier to read: each line is coloured by how many times you have flown that route, with a key. Hover a line to light it up, filter by region (into, out of or within), and switch to Routes for one line per pair of airports."
    ],
    "needs": [
     {
@@ -100,6 +100,13 @@
    "icon": "book",
    "start": "msfs",
    "history": [
+    {
+     "version": "4.14",
+     "date": "2026-12-03",
+     "notes": [
+      "The route map on the Logbook page is easier to read: each line is coloured by how many times you have flown that route, with a key. Hover a line to light it up, filter by region (into, out of or within), and switch to Routes for one line per pair of airports."
+     ]
+    },
     {
      "version": "4.13",
      "date": "2026-11-23",
