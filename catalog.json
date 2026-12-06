@@ -73,13 +73,13 @@
    "sub": "with Playback and Hangar",
    "desc": "Logs every flight by itself, with an accurate landing rate, landing replays, the Logbook site and Share my flight.",
    "status": "available",
-   "version": "4.15",
+   "version": "4.16",
    "date": "2026-12-06",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.15/Logbook-4.15.zip",
-   "sha256": "ee67de792a6b1bc3a3e004ec632f7deb483719faa756e78e0df3cf78bed3ce89",
-   "size": 13833074,
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.16/Logbook-4.16.zip",
+   "sha256": "4e2967b4113e3c1fe72cc847c874744356c918bab24d9bf78537f5ac14ed106a",
+   "size": 13836617,
    "notes": [
-    "Screenshot pins now only show pictures of your flight: a screenshot taken while another window, such as your browser, was in front is no longer pinned to the flight."
+    "If MSFS closes without saying so, Logbook now notices and connects again when you start the sim, so no flight is missed. The route map on the Logbook page also shows straight away when you open the site on another page first."
    ],
    "needs": [
     {
@@ -100,6 +100,13 @@
    "icon": "book",
    "start": "msfs",
    "history": [
+    {
+     "version": "4.16",
+     "date": "2026-12-06",
+     "notes": [
+      "If MSFS closes without saying so, Logbook now notices and connects again when you start the sim, so no flight is missed. The route map on the Logbook page also shows straight away when you open the site on another page first."
+     ]
+    },
     {
      "version": "4.15",
      "date": "2026-12-06",
