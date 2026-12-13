@@ -164,13 +164,13 @@
    "sub": "airliners at the empty gates",
    "desc": "Parks airliners on empty stands in the right airlines for each airport, and keeps your gate and VATSIM pilots' stands clear.",
    "status": "available",
-   "version": "0.3.3",
-   "date": "2026-11-19",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.3/Ramp-0.3.3.zip",
-   "sha256": "a97ca9c731f5e8232a546786a0fdc60b3bc9a562a3b4e643b0a89b42a59dab34",
-   "size": 2579959,
+   "version": "0.3.4",
+   "date": "2026-12-13",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.4/Ramp-0.3.4.zip",
+   "sha256": "d36e8c90bfc76f64eca4933d8072e10e1a95666e6bb620a6dc7fa0608db640da",
+   "size": 2580578,
    "notes": [
-    "Parked aircraft no longer vanish as you taxi past them; only the gate you park on or really pull into is cleared, and the aircraft beside your gate stay unless your wings would reach them."
+    "No more parked aircraft sunk into the ground at the arrival airport: aircraft placed from far away are placed again once on the loaded ground, one a second, out of view and never on final."
    ],
    "needs": [
     {
@@ -194,6 +194,13 @@
    "icon": "plane",
    "start": "msfs",
    "history": [
+    {
+     "version": "0.3.4",
+     "date": "2026-12-13",
+     "notes": [
+      "No more parked aircraft sunk into the ground at the arrival airport: aircraft placed from far away are placed again once on the loaded ground, one a second, out of view and never on final."
+     ]
+    },
     {
      "version": "0.3.3",
      "date": "2026-11-19",
