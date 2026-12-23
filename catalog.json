@@ -244,13 +244,13 @@
    "sub": "vPilot on your phone",
    "desc": "A vPilot plugin and an iPhone and iPad app: ATC messages, the connection, a live map and alerts, in your pocket.",
    "status": "available",
-   "version": "6.10",
-   "date": "2026-11-23",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.10/Squawk-6.10.zip",
-   "sha256": "be36b7b85e7a0ded0df004aea5194a800abda8cf2c701e15b151c865b23ef635",
-   "size": 712401,
+   "version": "6.11",
+   "date": "2026-12-23",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.11/Squawk-6.11.zip",
+   "sha256": "83690fffec12a7187b01b2751f48c5a55c045ccc626e82a8ee01d32931690a17",
+   "size": 713392,
    "notes": [
-    "All-time Hours and VATSIM hours now include your VATSIM account's hours when Logbook's VATSIM hour source is set to VATSIM, the same as the Logbook site. This week and this month are unchanged."
+    "After a turnaround, the landing card on the Flight page makes way for the next flight (5 minutes after parking, after the MSFS menus, with another aircraft or a new plan from that airport). Loading another aircraft while connected shows that VATSIM still has the old type code."
    ],
    "needs": [
     {
@@ -273,6 +273,13 @@
    "icon": "phone",
    "start": "vpilot",
    "history": [
+    {
+     "version": "6.11",
+     "date": "2026-12-23",
+     "notes": [
+      "After a turnaround, the landing card on the Flight page makes way for the next flight (5 minutes after parking, after the MSFS menus, with another aircraft or a new plan from that airport). Loading another aircraft while connected shows that VATSIM still has the old type code."
+     ]
+    },
     {
      "version": "6.10",
      "date": "2026-11-23",
