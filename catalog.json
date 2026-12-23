@@ -1,18 +1,24 @@
 {
  "v": 1,
  "manager": {
-  "version": "0.1.5",
-  "date": "2026-11-17",
-  "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.5/FlightDeckManager-Setup.exe",
-  "sha256": "c819df3f44c178174ea47ea730bbd6f214af395c4f195231e53bd0ea8fbd67c0",
-  "size": 1294336,
+  "version": "0.1.6",
+  "date": "2026-12-22",
+  "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.6/FlightDeckManager-Setup.exe",
+  "sha256": "19d1f4e650e139f7c5afef05f9527cde07a3458f994eafda1d99035d08f1f95b",
+  "size": 1294848,
   "notes": [
-   "The Flight Deck Suite mission patch is the Manager's new logo: in the window, the taskbar, the notification area and the Start menu.",
-   "Each app's card and row shows its own badge, the patch's frame with the app's symbol.",
-   "Running the setup file opens a setup window with the patch: it asks before installing and shows the install's progress.",
-   "About shows the trademark line under the credit."
+   "Uninstalling Flight Deck Manager now removes its program folder, even when the last message stays open for a while. Until 0.1.5 the folder could be left behind.",
+   "Nothing else changes: your apps, updates and settings are as before."
   ],
   "history": [
+   {
+    "version": "0.1.6",
+    "date": "2026-12-22",
+    "notes": [
+     "Uninstalling Flight Deck Manager now removes its program folder, even when the last message stays open for a while. Until 0.1.5 the folder could be left behind.",
+     "Nothing else changes: your apps, updates and settings are as before."
+    ]
+   },
    {
     "version": "0.1.5",
     "date": "2026-11-17",
