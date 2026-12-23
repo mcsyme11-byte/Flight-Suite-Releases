@@ -1,3 +1,0 @@
-Flight Deck Manager 0.1.6 · Flight Deck Suite · Malcolm Syme · mcsyme11@gmail.com
-
-SHA-256  19d1f4e650e139f7c5afef05f9527cde07a3458f994eafda1d99035d08f1f95b  FlightDeckManager-Setup.exe (1294848 bytes)
