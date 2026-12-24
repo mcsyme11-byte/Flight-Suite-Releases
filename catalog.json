@@ -79,13 +79,13 @@
    "sub": "with Playback and Hangar",
    "desc": "Logs every flight by itself, with an accurate landing rate, landing replays, the Logbook site and Share my flight.",
    "status": "available",
-   "version": "4.17",
+   "version": "4.18",
    "date": "2026-12-23",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.17/Logbook-4.17.zip",
-   "sha256": "8cf50075823f9c4947e44adb2f542e9065a1d983ac4c657aa0f246b4b7b1198d",
-   "size": 13838641,
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.18/Logbook-4.18.zip",
+   "sha256": "fbf03699c5e71484d8cb2ef82dc56cd830e2bce70d244fd570b533b33e32f2b9",
+   "size": 13839457,
    "notes": [
-    "A turnaround with another aircraft is logged properly: load another aircraft after landing and the landed flight is saved and the next one starts as a new flight. The Avg flying day on Career now uses the hours Logbook counted itself."
+    "Your hours are safer: if the PC stops suddenly and the hours file can't be read, Logbook now takes your hours from the newest daily backup instead of starting again from zero."
    ],
    "needs": [
     {
@@ -106,6 +106,13 @@
    "icon": "book",
    "start": "msfs",
    "history": [
+    {
+     "version": "4.18",
+     "date": "2026-12-23",
+     "notes": [
+      "Your hours are safer: if the PC stops suddenly and the hours file can't be read, Logbook now takes your hours from the newest daily backup instead of starting again from zero."
+     ]
+    },
     {
      "version": "4.17",
      "date": "2026-12-23",
