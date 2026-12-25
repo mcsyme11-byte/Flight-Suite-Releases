@@ -8,7 +8,7 @@
 
 > This repository hosts the official downloads, release notes and website of Flight Deck Suite. The source code is maintained privately.
 >
-> **Status:** the first public release was published on Nov 10, 2026 (Flight Deck Manager 0.1.1, Logbook 4.9, Ramp 0.3.1 and Squawk 6.6). Since then: Squawk 6.7 (Nov 11), Flight Deck Manager 0.1.3 (Nov 13), Squawk 6.8 and Flight Deck Manager 0.1.4 (Nov 14), on Nov 17 the suite's new logo with Flight Deck Manager 0.1.5, Logbook 4.11, Ramp 0.3.2 and Squawk 6.9, on Nov 19 Logbook 4.12 and Ramp 0.3.3, on Nov 23 Squawk 6.10 and Logbook 4.13, on Dec 3 Logbook 4.14, on Dec 6 Logbook 4.15 and 4.16, on Dec 13 Ramp 0.3.4, on Dec 22 Flight Deck Manager 0.1.6, and on Dec 23 Squawk 6.11, Logbook 4.17 and Logbook 4.18; Flight Deck Manager 0.1.6, Logbook 4.18, Ramp 0.3.4 and Squawk 6.11 are the current versions. Every version's changes are on the [What's new](https://mcsyme11-byte.github.io/Flight-Suite-Releases/whats-new.html) page. Vantage is coming soon.
+> **Status:** the first public release was published on Nov 10, 2026 (Flight Deck Manager 0.1.1, Logbook 4.9, Ramp 0.3.1 and Squawk 6.6). Since then: Squawk 6.7 (Nov 11), Flight Deck Manager 0.1.3 (Nov 13), Squawk 6.8 and Flight Deck Manager 0.1.4 (Nov 14), on Nov 17 the suite's new logo with Flight Deck Manager 0.1.5, Logbook 4.11, Ramp 0.3.2 and Squawk 6.9, on Nov 19 Logbook 4.12 and Ramp 0.3.3, on Nov 23 Squawk 6.10 and Logbook 4.13, on Dec 3 Logbook 4.14, on Dec 6 Logbook 4.15 and 4.16, on Dec 13 Ramp 0.3.4, on Dec 22 Flight Deck Manager 0.1.6, on Dec 23 Squawk 6.11, Logbook 4.17 and Logbook 4.18, and on Dec 25 Logbook 4.19; Flight Deck Manager 0.1.6, Logbook 4.19, Ramp 0.3.4 and Squawk 6.11 are the current versions. Every version's changes are on the [What's new](https://mcsyme11-byte.github.io/Flight-Suite-Releases/whats-new.html) page. Vantage is coming soon.
 
 ---
 
@@ -86,7 +86,7 @@ The apps work alongside a few free programs made by other people. The [Before yo
 
 ## Privacy
 
-The suite has no accounts, advertising, analytics or tracking, and sends nothing to the developer. Everything is stored on your own PC. The apps contact outside services only for the features that need them (for example GitHub for updates, VATSIM's public data, SimBrief with your username, and Tailscale for the link to your phone). See the full [Privacy Policy](https://mcsyme11-byte.github.io/Flight-Suite-Releases/legal.html#privacy-manager).
+The suite has no accounts, advertising, analytics or tracking, and sends nothing to the developer. Everything is stored on your own PC. The apps contact outside services only for the features that need them (for example GitHub for updates, VATSIM's public data, SimBrief with your username, Tailscale for the link to your phone, and VersaTiles and Terrain Tiles on AWS for the map on Logbook's Exploring page, which receive your IP address and the part of the map on screen, never your flights). See the full [Privacy Policy](https://mcsyme11-byte.github.io/Flight-Suite-Releases/legal.html#privacy-manager).
 
 ## Terms and licences
 

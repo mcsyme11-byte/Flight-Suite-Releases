@@ -79,13 +79,13 @@
    "sub": "with Playback and Hangar",
    "desc": "Logs every flight by itself, with an accurate landing rate, landing replays, the Logbook site and Share my flight.",
    "status": "available",
-   "version": "4.18",
-   "date": "2026-12-23",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.18/Logbook-4.18.zip",
-   "sha256": "fbf03699c5e71484d8cb2ef82dc56cd830e2bce70d244fd570b533b33e32f2b9",
-   "size": 13839457,
+   "version": "4.19",
+   "date": "2026-12-25",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.19/Logbook-4.19.zip",
+   "sha256": "757b7b6b9eb5dd5505833315d1616c8eaf3f63c0daa08e01586d71f1eb79858c",
+   "size": 13921001,
    "notes": [
-    "Your hours are safer: if the PC stops suddenly and the hours file can't be read, Logbook now takes your hours from the newest daily backup instead of starting again from zero."
+    "Light-aircraft trips get a page of their own, Exploring: a detailed map with terrain, contours, peaks and names, and every landing you made. They stay out of Career; their time still counts in your hours."
    ],
    "needs": [
     {
@@ -106,6 +106,13 @@
    "icon": "book",
    "start": "msfs",
    "history": [
+    {
+     "version": "4.19",
+     "date": "2026-12-25",
+     "notes": [
+      "Light-aircraft trips get a page of their own, Exploring: a detailed map with terrain, contours, peaks and names, and every landing you made. They stay out of Career; their time still counts in your hours."
+     ]
+    },
     {
      "version": "4.18",
      "date": "2026-12-23",

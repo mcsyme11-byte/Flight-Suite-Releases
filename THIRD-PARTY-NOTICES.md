@@ -20,10 +20,13 @@ page, and each release's package includes the notices for the files it ships.
 | timezone-boundary-builder | time zone boundaries, data © OpenStreetMap contributors | ODbL 1.0 | <https://github.com/evansiroky/timezone-boundary-builder> |
 | FFmpeg | the share copies of landing videos: downloaded by Logbook from gyan.dev's builds (GPL), not shipped; a separate program, run on the PC | GPL v3 | <https://www.gyan.dev/ffmpeg/builds/> |
 | VATSIM Spy data project | VATSIM airports, for Share my flight (downloaded by the app) | CC BY-SA 4.0 | <https://github.com/vatsimnetwork/vatspy-data-project> |
+| OpenStreetMap, through VersaTiles | the Exploring map: water, woods, towns, roads, runways, peaks and names (loaded by your browser from tiles.versatiles.org, not shipped); data © OpenStreetMap contributors | ODbL 1.0; VersaTiles under its own terms | <https://www.openstreetmap.org/copyright>, <https://versatiles.org/> |
+| Terrain Tiles on AWS | the Exploring map's terrain and contours (loaded by your browser from s3.amazonaws.com, not shipped); Mapzen and its sources | each source's own terms, listed by the project | <https://registry.opendata.aws/terrain-tiles/> |
 
 Services used, each under its own terms: SimBrief (the latest flight plan, with your username), VATSIM (weather
 reports, events and the public data feed), Tailscale Funnel and GitHub Pages (Share my flight), Google Calendar (only
-when you choose Add to Google Calendar). OBS Studio, used for video clips, is a separate program under its own
+when you choose Add to Google Calendar), VersaTiles and Terrain Tiles on AWS (the Exploring page only: your IP
+address and the part of the map on screen, never your flights). OBS Studio, used for video clips, is a separate program under its own
 licence (GPL-2.0) and is not included.
 
 ## Squawk
