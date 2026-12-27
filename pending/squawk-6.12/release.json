@@ -1,0 +1,9 @@
+{
+ "tag": "squawk-6.12",
+ "title": "Squawk 6.12",
+ "latest": false,
+ "files": [
+  "Squawk-6.12.zip",
+  "CHECKSUMS.txt"
+ ]
+}
