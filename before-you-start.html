@@ -28,6 +28,24 @@
   --sys:-apple-system,"Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
+/* motion:start · Flight Deck Suite shared motion (docs/DESIGN.md section 9; Dec 27, 2026). Copied word for word into every web surface; dev/check_motion.py keeps the copies the same. © 2026 Malcolm Syme, mcsyme11@gmail.com */
+:root{--dur-1:100ms;--dur-2:150ms;--dur-3:200ms;--dur-4:300ms;--dur-5:450ms;--dur-3x:150ms;--dur-4x:220ms;--dur-5x:340ms;
+  --dur-reveal:600ms;--dur-draw:1600ms;--stagger:60ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-move:cubic-bezier(.2,0,0,1);--ease-in:cubic-bezier(.3,0,1,1);--ease-sheet:cubic-bezier(.32,.72,0,1);
+  --rise-ui:4px;--rise-reveal:12px;--press:1px;--focus:#E2C88E}
+@keyframes fds-in{from{opacity:0}}
+@keyframes fds-rise{from{opacity:0;transform:translateY(var(--rise-ui))}}
+@keyframes fds-reveal{from{opacity:0;transform:translateY(var(--rise-reveal))}}
+@keyframes fds-live{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+@keyframes fds-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+    transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .fds-rv{opacity:1!important;transform:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* motion:end */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -122,7 +140,7 @@ h3{font-weight:400;font-size:22px;line-height:1.25;margin:0}
 .win .ar .w span{display:block;color:var(--muted);font-style:italic;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .ar .v{color:var(--ink2);font-size:12px;white-space:nowrap}
 .win .ar .btn{min-height:30px;padding:4px 10px;font-size:9.5px;letter-spacing:.16em;min-width:86px}
-.win .ar.soon{opacity:.7}
+.win .ar.soon .w b{color:var(--ink2)}
 @container shot (max-width:640px){.win .body{grid-template-columns:minmax(0,1fr)}.win .side{display:none}.win .ar{grid-template-columns:34px minmax(0,1fr) auto auto}.win .ar .v{display:none}.win .ar .w span{white-space:normal}}
 @container shot (max-width:400px){.win .ar .pill{display:none}.win .ph .pill{display:none}}
 .shot figcaption{margin-top:12px;color:var(--muted);font-style:italic;font-size:13.5px;text-align:center}
@@ -228,20 +246,21 @@ footer .fbrand .tm{color:var(--muted);font-size:12.5px;margin-top:3px;line-heigh
 footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 22px}
 footer nav a{color:var(--ink2);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent}
 footer nav a:hover{color:var(--brass);border-bottom-color:var(--brass)}
-footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-style:italic;font-size:12.5px}
-@media (max-width:759px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start;gap:6px 18px}}
+footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-style:italic;font-size:12.5px}
+@media (max-width:1023px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start;gap:6px 18px}}
 
 /* home: the app tiles, the three steps and the help band */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:1023px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:6px;text-decoration:none;min-width:0}
+.tile{border-top-color:var(--brass-dim)}
 .tile:hover{border-color:var(--brass-dim)}
 .tile .ring{width:42px;height:42px}
 .tile .ring svg{width:22px;height:22px}
 .tile b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--ink);font-weight:400;font-size:17px}
 .tile .w>span{display:block;color:var(--ink2);font-size:14.5px;margin-top:4px;line-height:1.45}
-.tile.soon{opacity:.82}
+.tile.soon b{color:var(--ink2)}
 .tile .pill{font-size:9.5px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:899px){.how{grid-template-columns:minmax(0,1fr)}}
@@ -284,7 +303,7 @@ footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid va
 .old td:last-child{text-align:right;padding-right:0}
 .old td a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 @media (max-width:420px){.old td:nth-child(3){display:none}}
-.pk.soon{opacity:.75}
+.pk.soon .nm{color:var(--ink2)}
 .ck{margin-top:30px;color:var(--muted);font-style:italic;font-size:14px}
 .ck code{font:13px var(--mono);color:var(--ink2);font-style:normal}
 
@@ -344,7 +363,7 @@ footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid va
 .step ol>li:first-child{border-top:0}
 .step ol>li::before{content:counter(s);width:26px;height:26px;border:1px solid var(--brass-dim);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-size:13px}
 .step ol>li b,.step p b{color:var(--ink);font-weight:400}
-.step .ui{font-family:var(--sys);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
+.step .ui{font-family:var(--serif);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
 .step code{font:13px var(--mono);color:var(--ink2);overflow-wrap:break-word}
 /* What's new (whats-new.html): each version of an app, newest first */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -433,7 +452,7 @@ section.doc{padding:0;scroll-margin-top:84px}
 .hsearch{margin-top:30px;max-width:720px}
 .hsearch .box{position:relative}
 .hsearch svg.i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--brass);pointer-events:none}
-.hsearch input{width:100%;height:54px;padding:0 54px 0 48px;border:1px solid var(--line2);border-radius:4px;background:var(--deep);color:var(--ink);font:16px var(--sys);-webkit-appearance:none;appearance:none}
+.hsearch input{width:100%;height:54px;padding:0 54px 0 48px;border:1px solid var(--line2);border-radius:4px;background:var(--deep);color:var(--ink);font:16px var(--serif);-webkit-appearance:none;appearance:none}
 .hsearch input::placeholder{color:var(--faint)}
 .hsearch input:focus{outline:none;border-color:var(--brass)}
 .hsearch input::-webkit-search-cancel-button{display:none}
@@ -461,7 +480,7 @@ section.doc{padding:0;scroll-margin-top:84px}
 @media (max-width:520px){.faq summary{font-size:17px}.faq .a{padding-right:0}}
 .faq .a p{margin:0}.faq .a p+p{margin-top:10px}
 .faq .a b{color:var(--ink);font-weight:400}
-.faq .ui{font-family:var(--sys);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
+.faq .ui{font-family:var(--serif);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
 .hnone{margin-top:22px;background:var(--card);border:1px dashed var(--line2);border-radius:6px;padding:22px 24px;color:var(--ink2)}
 .hnone b{color:var(--ink);font-weight:400}
 
@@ -482,7 +501,53 @@ section.doc{padding:0;scroll-margin-top:84px}
 .foldall button{border:0;background:none;padding:6px 0;color:var(--brass);font:11px var(--serif);letter-spacing:.2em;text-transform:uppercase}
 .foldall button:hover{color:var(--brass-hi)}
 mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:0 1px}
+
+/* motion · the website (Dec 27, 2026; docs/DESIGN.md section 9). Everything hidden before it moves is scoped to .js,
+   so the pages read the same without scripts; under reduced motion the shared block above shows every end state. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:var(--dur-3x) var(--ease-in) both fds-out}
+::view-transition-new(root){animation:var(--dur-3) var(--ease-out) both fds-in}
+@keyframes fds-out{to{opacity:0}}
+.top{view-transition-name:topbar}
+.btn{transition:color var(--dur-1) ease,border-color var(--dur-1) ease,background-color var(--dur-1) ease,filter var(--dur-1) ease,transform var(--dur-1) var(--ease-out)}
+.btn.primary:hover{background:linear-gradient(#CDB27A,#B3935A);filter:brightness(1.08)}
+.btn:active{transform:translateY(var(--press))}
+.links a,footer nav a{position:relative;border-bottom-color:transparent!important;transition:color var(--dur-1) ease}
+.links a::after,footer nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-3) var(--ease-out)}
+.links a:hover::after,.links a[aria-current="page"]::after,footer nav a:hover::after{transform:none}
+.tile,.how .card,.card,.toc a,.jump a,.need a.it,.faq summary,.fix>summary h2{transition:border-color var(--dur-1) ease,color var(--dur-1) ease,background-color var(--dur-1) ease}
+.tile .ring,.how .n{transition:border-color var(--dur-1) ease,color var(--dur-1) ease}
+.tile:hover .ring,.how .card:hover .n{border-color:var(--brass);color:var(--brass-hi)}
+.pk summary::before,.faq summary::after,.fix .chev{transition:transform var(--dur-2) var(--ease-move)}
+.faq details[open] .a,.fix[open] .body,.pk details[open]>:not(summary){animation:fds-rise var(--dur-3) var(--ease-out)}
+/* home: the hero comes in once, word by word (the patch stays still), then the Manager drawing installs Ramp */
+.js .hero .eyebrow{animation:fds-reveal var(--dur-reveal) var(--ease-out) 80ms both}
+.hero h1 .w{display:inline-block}
+.js .hero h1 .w{animation:fds-reveal var(--dur-reveal) var(--ease-out) both;animation-delay:calc(160ms + var(--i)*70ms)}
+.js .hero .lead{animation:fds-reveal var(--dur-reveal) var(--ease-out) 460ms both}
+.js .hero .cta{animation:fds-reveal var(--dur-reveal) var(--ease-out) 560ms both}
+.js .hero .fine{animation:fds-in var(--dur-reveal) var(--ease-out) 660ms both}
+.js .hero .shot{animation:fds-reveal var(--dur-reveal) var(--ease-out) 720ms both}
+.win .ar{position:relative}
+.win .ar.demo .swap{display:grid;justify-items:end}
+.win .ar.demo .swap>*{grid-area:1/1}
+@container shot (max-width:400px){.win .ar.demo .swap:has(.pill){display:none}}
+.win .ar.demo .swap .was{opacity:0}
+.win .ar.demo .pbar{position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--brass);transform-origin:left;opacity:0;pointer-events:none}
+.js .shot.on .ar{animation:fds-rise var(--dur-4) var(--ease-out) both;animation-delay:calc(var(--i,0)*var(--stagger))}
+.js .shot:not(.on) .ar.demo .was{opacity:1}.js .shot:not(.on) .ar.demo .now{opacity:0}
+.js .shot.on .ar.demo .pbar{animation:demo-bar 1500ms var(--ease-move) 1300ms backwards}
+.js .shot.on .ar.demo .was{animation:demo-hide var(--dur-3x) var(--ease-in) 2800ms backwards}
+.js .shot.on .ar.demo .now{animation:fds-in var(--dur-3) var(--ease-out) 2900ms backwards}
+.js .shot.done .ar,.js .shot.done .ar.demo *{animation:none!important}   /* once it has played, a resize can't replay it */
+@keyframes demo-bar{0%{transform:scaleX(0);opacity:1}88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes demo-hide{from{opacity:1}to{opacity:0}}
+/* sections rise in once as they are reached (at most four steps of stagger) */
+.js .fds-rv{opacity:0;transform:translateY(var(--rise-reveal));transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out);transition-delay:var(--d,0ms)}
+.js .fds-rv.on{opacity:1;transform:none}
+@media print{.js .fds-rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -679,7 +744,7 @@ mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:
     <div class="card" style="margin-top:22px;text-align:center;padding:34px 22px">
       <span class="eyebrow" style="display:block;margin-bottom:10px">Part 1 done</span>
       <h2 style="margin:0 0 18px">Next: install Flight Deck Manager.</h2>
-      <div class="cta" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn primary big" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.6/FlightDeckManager-Setup.exe"><svg class="i" viewBox="0 0 24 24"><use href="#i-down"/></svg><span class="t"><b>Download Flight Deck Manager</b><small>Windows 10 and 11 · free · 1.2 MB</small></span></a><a class="btn big" href="install.html"><span class="t"><b>How to install it</b><small>three steps</small></span></a></div>
+      <div class="cta" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><a class="btn primary big" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.7/FlightDeckManager-Setup.exe"><svg class="i" viewBox="0 0 24 24"><use href="#i-down"/></svg><span class="t"><b>Download Flight Deck Manager</b><small>Windows 10 and 11 · free · 1.2 MB</small></span></a><a class="btn big" href="install.html"><span class="t"><b>How to install it</b><small>three steps</small></span></a></div>
     </div>
 
     <div class="part" id="after"><span class="eyebrow">Part 2</span><h2>After you install</h2><p class="lead">Once Flight Deck Manager has installed your apps, set each one up here. Skip the apps you didn't install.</p></div>
@@ -823,5 +888,14 @@ mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:
     <g id="i-gate"><path d="M3 20V9h8v11"/><path d="M11 12h6.5l3 2.5"/><path d="M3 20h18"/><path d="M6 12h2"/></g>
   </defs>
 </svg>
+<script>
+(function(){var d=document,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var els=[].slice.call(d.querySelectorAll("main section .shead,main .tiles>*,main .how>*,main .band,main .apps-grid>*,main .trio>*,main .grades")),
+shots=[].slice.call(d.querySelectorAll(".shot"));function on(e){e.classList.add("on");if(e.classList.contains("shot"))setTimeout(function(){e.classList.add("done")},3400)}
+if(rm||!("IntersectionObserver" in window)){els.forEach(on);shots.forEach(on);return}
+els.forEach(function(e){var k=[].indexOf.call(e.parentNode.children,e);e.classList.add("fds-rv");e.style.setProperty("--d",Math.min(k,4)*60+"ms")});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){on(x.target);io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+els.concat(shots).forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>

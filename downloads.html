@@ -28,6 +28,24 @@
   --sys:-apple-system,"Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
+/* motion:start · Flight Deck Suite shared motion (docs/DESIGN.md section 9; Dec 27, 2026). Copied word for word into every web surface; dev/check_motion.py keeps the copies the same. © 2026 Malcolm Syme, mcsyme11@gmail.com */
+:root{--dur-1:100ms;--dur-2:150ms;--dur-3:200ms;--dur-4:300ms;--dur-5:450ms;--dur-3x:150ms;--dur-4x:220ms;--dur-5x:340ms;
+  --dur-reveal:600ms;--dur-draw:1600ms;--stagger:60ms;
+  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-move:cubic-bezier(.2,0,0,1);--ease-in:cubic-bezier(.3,0,1,1);--ease-sheet:cubic-bezier(.32,.72,0,1);
+  --rise-ui:4px;--rise-reveal:12px;--press:1px;--focus:#E2C88E}
+@keyframes fds-in{from{opacity:0}}
+@keyframes fds-rise{from{opacity:0;transform:translateY(var(--rise-ui))}}
+@keyframes fds-reveal{from{opacity:0;transform:translateY(var(--rise-reveal))}}
+@keyframes fds-live{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+@keyframes fds-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+    transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .fds-rv{opacity:1!important;transform:none!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* motion:end */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg);scroll-behavior:smooth}
@@ -122,7 +140,7 @@ h3{font-weight:400;font-size:22px;line-height:1.25;margin:0}
 .win .ar .w span{display:block;color:var(--muted);font-style:italic;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .ar .v{color:var(--ink2);font-size:12px;white-space:nowrap}
 .win .ar .btn{min-height:30px;padding:4px 10px;font-size:9.5px;letter-spacing:.16em;min-width:86px}
-.win .ar.soon{opacity:.7}
+.win .ar.soon .w b{color:var(--ink2)}
 @container shot (max-width:640px){.win .body{grid-template-columns:minmax(0,1fr)}.win .side{display:none}.win .ar{grid-template-columns:34px minmax(0,1fr) auto auto}.win .ar .v{display:none}.win .ar .w span{white-space:normal}}
 @container shot (max-width:400px){.win .ar .pill{display:none}.win .ph .pill{display:none}}
 .shot figcaption{margin-top:12px;color:var(--muted);font-style:italic;font-size:13.5px;text-align:center}
@@ -228,20 +246,21 @@ footer .fbrand .tm{color:var(--muted);font-size:12.5px;margin-top:3px;line-heigh
 footer nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 22px}
 footer nav a{color:var(--ink2);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:4px 0;border-bottom:1px solid transparent}
 footer nav a:hover{color:var(--brass);border-bottom-color:var(--brass)}
-footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-style:italic;font-size:12.5px}
-@media (max-width:759px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start;gap:6px 18px}}
+footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-style:italic;font-size:12.5px}
+@media (max-width:1023px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer nav{justify-content:flex-start;gap:6px 18px}}
 
 /* home: the app tiles, the three steps and the help band */
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:1023px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:599px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .tile{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:6px;text-decoration:none;min-width:0}
+.tile{border-top-color:var(--brass-dim)}
 .tile:hover{border-color:var(--brass-dim)}
 .tile .ring{width:42px;height:42px}
 .tile .ring svg{width:22px;height:22px}
 .tile b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--ink);font-weight:400;font-size:17px}
 .tile .w>span{display:block;color:var(--ink2);font-size:14.5px;margin-top:4px;line-height:1.45}
-.tile.soon{opacity:.82}
+.tile.soon b{color:var(--ink2)}
 .tile .pill{font-size:9.5px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:899px){.how{grid-template-columns:minmax(0,1fr)}}
@@ -284,7 +303,7 @@ footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid va
 .old td:last-child{text-align:right;padding-right:0}
 .old td a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 @media (max-width:420px){.old td:nth-child(3){display:none}}
-.pk.soon{opacity:.75}
+.pk.soon .nm{color:var(--ink2)}
 .ck{margin-top:30px;color:var(--muted);font-style:italic;font-size:14px}
 .ck code{font:13px var(--mono);color:var(--ink2);font-style:normal}
 
@@ -344,7 +363,7 @@ footer .dis{grid-column:1 / -1;margin:0;padding-top:18px;border-top:1px solid va
 .step ol>li:first-child{border-top:0}
 .step ol>li::before{content:counter(s);width:26px;height:26px;border:1px solid var(--brass-dim);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-size:13px}
 .step ol>li b,.step p b{color:var(--ink);font-weight:400}
-.step .ui{font-family:var(--sys);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
+.step .ui{font-family:var(--serif);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
 .step code{font:13px var(--mono);color:var(--ink2);overflow-wrap:break-word}
 /* What's new (whats-new.html): each version of an app, newest first */
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
@@ -433,7 +452,7 @@ section.doc{padding:0;scroll-margin-top:84px}
 .hsearch{margin-top:30px;max-width:720px}
 .hsearch .box{position:relative}
 .hsearch svg.i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--brass);pointer-events:none}
-.hsearch input{width:100%;height:54px;padding:0 54px 0 48px;border:1px solid var(--line2);border-radius:4px;background:var(--deep);color:var(--ink);font:16px var(--sys);-webkit-appearance:none;appearance:none}
+.hsearch input{width:100%;height:54px;padding:0 54px 0 48px;border:1px solid var(--line2);border-radius:4px;background:var(--deep);color:var(--ink);font:16px var(--serif);-webkit-appearance:none;appearance:none}
 .hsearch input::placeholder{color:var(--faint)}
 .hsearch input:focus{outline:none;border-color:var(--brass)}
 .hsearch input::-webkit-search-cancel-button{display:none}
@@ -461,7 +480,7 @@ section.doc{padding:0;scroll-margin-top:84px}
 @media (max-width:520px){.faq summary{font-size:17px}.faq .a{padding-right:0}}
 .faq .a p{margin:0}.faq .a p+p{margin-top:10px}
 .faq .a b{color:var(--ink);font-weight:400}
-.faq .ui{font-family:var(--sys);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
+.faq .ui{font-family:var(--serif);font-size:.9em;color:var(--ink);background:var(--deep);border:1px solid var(--line2);border-radius:3px;padding:0 5px;white-space:nowrap}
 .hnone{margin-top:22px;background:var(--card);border:1px dashed var(--line2);border-radius:6px;padding:22px 24px;color:var(--ink2)}
 .hnone b{color:var(--ink);font-weight:400}
 
@@ -482,7 +501,53 @@ section.doc{padding:0;scroll-margin-top:84px}
 .foldall button{border:0;background:none;padding:6px 0;color:var(--brass);font:11px var(--serif);letter-spacing:.2em;text-transform:uppercase}
 .foldall button:hover{color:var(--brass-hi)}
 mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:0 1px}
+
+/* motion · the website (Dec 27, 2026; docs/DESIGN.md section 9). Everything hidden before it moves is scoped to .js,
+   so the pages read the same without scripts; under reduced motion the shared block above shows every end state. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:var(--dur-3x) var(--ease-in) both fds-out}
+::view-transition-new(root){animation:var(--dur-3) var(--ease-out) both fds-in}
+@keyframes fds-out{to{opacity:0}}
+.top{view-transition-name:topbar}
+.btn{transition:color var(--dur-1) ease,border-color var(--dur-1) ease,background-color var(--dur-1) ease,filter var(--dur-1) ease,transform var(--dur-1) var(--ease-out)}
+.btn.primary:hover{background:linear-gradient(#CDB27A,#B3935A);filter:brightness(1.08)}
+.btn:active{transform:translateY(var(--press))}
+.links a,footer nav a{position:relative;border-bottom-color:transparent!important;transition:color var(--dur-1) ease}
+.links a::after,footer nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-3) var(--ease-out)}
+.links a:hover::after,.links a[aria-current="page"]::after,footer nav a:hover::after{transform:none}
+.tile,.how .card,.card,.toc a,.jump a,.need a.it,.faq summary,.fix>summary h2{transition:border-color var(--dur-1) ease,color var(--dur-1) ease,background-color var(--dur-1) ease}
+.tile .ring,.how .n{transition:border-color var(--dur-1) ease,color var(--dur-1) ease}
+.tile:hover .ring,.how .card:hover .n{border-color:var(--brass);color:var(--brass-hi)}
+.pk summary::before,.faq summary::after,.fix .chev{transition:transform var(--dur-2) var(--ease-move)}
+.faq details[open] .a,.fix[open] .body,.pk details[open]>:not(summary){animation:fds-rise var(--dur-3) var(--ease-out)}
+/* home: the hero comes in once, word by word (the patch stays still), then the Manager drawing installs Ramp */
+.js .hero .eyebrow{animation:fds-reveal var(--dur-reveal) var(--ease-out) 80ms both}
+.hero h1 .w{display:inline-block}
+.js .hero h1 .w{animation:fds-reveal var(--dur-reveal) var(--ease-out) both;animation-delay:calc(160ms + var(--i)*70ms)}
+.js .hero .lead{animation:fds-reveal var(--dur-reveal) var(--ease-out) 460ms both}
+.js .hero .cta{animation:fds-reveal var(--dur-reveal) var(--ease-out) 560ms both}
+.js .hero .fine{animation:fds-in var(--dur-reveal) var(--ease-out) 660ms both}
+.js .hero .shot{animation:fds-reveal var(--dur-reveal) var(--ease-out) 720ms both}
+.win .ar{position:relative}
+.win .ar.demo .swap{display:grid;justify-items:end}
+.win .ar.demo .swap>*{grid-area:1/1}
+@container shot (max-width:400px){.win .ar.demo .swap:has(.pill){display:none}}
+.win .ar.demo .swap .was{opacity:0}
+.win .ar.demo .pbar{position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--brass);transform-origin:left;opacity:0;pointer-events:none}
+.js .shot.on .ar{animation:fds-rise var(--dur-4) var(--ease-out) both;animation-delay:calc(var(--i,0)*var(--stagger))}
+.js .shot:not(.on) .ar.demo .was{opacity:1}.js .shot:not(.on) .ar.demo .now{opacity:0}
+.js .shot.on .ar.demo .pbar{animation:demo-bar 1500ms var(--ease-move) 1300ms backwards}
+.js .shot.on .ar.demo .was{animation:demo-hide var(--dur-3x) var(--ease-in) 2800ms backwards}
+.js .shot.on .ar.demo .now{animation:fds-in var(--dur-3) var(--ease-out) 2900ms backwards}
+.js .shot.done .ar,.js .shot.done .ar.demo *{animation:none!important}   /* once it has played, a resize can't replay it */
+@keyframes demo-bar{0%{transform:scaleX(0);opacity:1}88%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes demo-hide{from{opacity:1}to{opacity:0}}
+/* sections rise in once as they are reached (at most four steps of stagger) */
+.js .fds-rv{opacity:0;transform:translateY(var(--rise-reveal));transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out);transition-delay:var(--d,0ms)}
+.js .fds-rv.on{opacity:1;transform:none}
+@media print{.js .fds-rv{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -501,9 +566,9 @@ mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:
     <h2 style="margin-top:6px">Manual downloads</h2>
     <p class="lead">Each app on its own, for PCs where Flight Deck Manager can't be used. Most pilots are better served by the Manager, which checks the PC and keeps every app up to date.</p>
     <div class="notice"><svg class="i" viewBox="0 0 24 24"><use href="#i-about"/></svg><div>These are the same packages Flight Deck Manager installs, but apps installed from this page don't update by themselves, and the Manager shows them as "Installed without the Manager" until you select Take over there. Each one says how to install it by hand.</div></div>
-    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-book"/></svg></span><div class="w"><div class="nm">Logbook</div><div class="s">with Playback and Hangar</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.19/Logbook-4.19.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 4.19</a></div><div class="meta"><div><div class="k">Version</div><div class="v">4.19</div></div><div><div class="k">Released</div><div class="v">Dec 25, 2026</div></div><div><div class="k">Size</div><div class="v">13.3 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#msfs">MSFS 2024</a> · <a href="before-you-start.html#obs">OBS Studio</a> optional</div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> Unzip it into <code>%LOCALAPPDATA%\Programs\Flight Deck Suite\Logbook</code>, then start <b>Logbook.exe</b>.</div><details><summary>What's new</summary><ul><li>Light-aircraft trips get a page of their own, Exploring: a detailed map with terrain, contours, peaks and names, and every landing you made. They stay out of Career; their time still counts in your hours.</li></ul><p class="every"><a href="whats-new.html#logbook">Every version</a></p></details></div>
-    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-phone"/></svg></span><div class="w"><div class="nm">Squawk</div><div class="s">vPilot plugin and the iPhone and iPad app</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.11/Squawk-6.11.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 6.11</a></div><div class="meta"><div><div class="k">Version</div><div class="v">6.11</div></div><div><div class="k">Released</div><div class="v">Dec 23, 2026</div></div><div><div class="k">Size</div><div class="v">0.7 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#vpilot">vPilot</a> · <a href="before-you-start.html#tailscale">Tailscale</a> · a <a href="before-you-start.html#vatsim">VATSIM account</a></div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> With vPilot closed, copy <b>Squawk.dll</b> from the zip into <code>%LOCALAPPDATA%\vPilot\Plugins</code>, then start vPilot.</div><details><summary>What's new</summary><ul><li>After a turnaround, the landing card on the Flight page makes way for the next flight (5 minutes after parking, after the MSFS menus, with another aircraft or a new plan from that airport). Loading another aircraft while connected shows that VATSIM still has the old type code.</li></ul><p class="every"><a href="whats-new.html#squawk">Every version</a></p></details></div>
-    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-plane"/></svg></span><div class="w"><div class="nm">Ramp</div><div class="s">static airliners on empty stands</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.4/Ramp-0.3.4.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 0.3.4</a></div><div class="meta"><div><div class="k">Version</div><div class="v">0.3.4</div></div><div><div class="k">Released</div><div class="v">Dec 13, 2026</div></div><div><div class="k">Size</div><div class="v">2.5 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#msfs">MSFS 2024</a> · <a href="before-you-start.html#fsltl">FSLTL Base Models</a> · <a href="before-you-start.html#webview2">WebView2</a></div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> Unzip it into <code>%LOCALAPPDATA%\Programs\Flight Deck Suite\Ramp</code>, then start <b>Ramp.exe</b>.</div><details><summary>What's new</summary><ul><li>No more parked aircraft sunk into the ground at the arrival airport: aircraft placed from far away are placed again once on the loaded ground, one a second, out of view and never on final.</li></ul><p class="every"><a href="whats-new.html#ramp">Every version</a></p></details></div>
+    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-book"/></svg></span><div class="w"><div class="nm">Logbook</div><div class="s">with Playback and Hangar</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.20/Logbook-4.20.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 4.20</a></div><div class="meta"><div><div class="k">Version</div><div class="v">4.20</div></div><div><div class="k">Released</div><div class="v">Dec 27, 2026</div></div><div><div class="k">Size</div><div class="v">13.3 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#msfs">MSFS 2024</a> · <a href="before-you-start.html#obs">OBS Studio</a> optional</div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> Unzip it into <code>%LOCALAPPDATA%\Programs\Flight Deck Suite\Logbook</code>, then start <b>Logbook.exe</b>.</div><details><summary>What's new</summary><ul><li>A smoother look on the Logbook site, Hangar, Replays, Exploring and the window: pages fade in, buttons answer with a small press, switches slide. The share page comes in card by card.</li></ul><p class="every"><a href="whats-new.html#logbook">Every version</a></p></details></div>
+    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-phone"/></svg></span><div class="w"><div class="nm">Squawk</div><div class="s">vPilot plugin and the iPhone and iPad app</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.12/Squawk-6.12.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 6.12</a></div><div class="meta"><div><div class="k">Version</div><div class="v">6.12</div></div><div><div class="k">Released</div><div class="v">Dec 27, 2026</div></div><div><div class="k">Size</div><div class="v">0.7 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#vpilot">vPilot</a> · <a href="before-you-start.html#tailscale">Tailscale</a> · a <a href="before-you-start.html#vatsim">VATSIM account</a></div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> With vPilot closed, copy <b>Squawk.dll</b> from the zip into <code>%LOCALAPPDATA%\vPilot\Plugins</code>, then start vPilot.</div><details><summary>What's new</summary><ul><li>A smoother look: tabs fade in, messages settle into place without bouncing, and the connected dot pulses three times, then stays lit. It all stops if your iPhone or iPad is set to reduce motion.</li></ul><p class="every"><a href="whats-new.html#squawk">Every version</a></p></details></div>
+    <div class="pk"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-plane"/></svg></span><div class="w"><div class="nm">Ramp</div><div class="s">static airliners on empty stands</div></div><a class="btn primary" href="https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.5/Ramp-0.3.5.zip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><use href="#i-down"/></svg>Download 0.3.5</a></div><div class="meta"><div><div class="k">Version</div><div class="v">0.3.5</div></div><div><div class="k">Released</div><div class="v">Dec 27, 2026</div></div><div><div class="k">Size</div><div class="v">2.5 MB</div></div><div><div class="k">Needs</div><div class="v"><a href="before-you-start.html#msfs">MSFS 2024</a> · <a href="before-you-start.html#fsltl">FSLTL Base Models</a> · <a href="before-you-start.html#webview2">WebView2</a></div></div></div><div class="needs" style="margin-top:14px;color:var(--ink2);font-size:14.5px"><b style="font-weight:400;color:var(--ink)">By hand:</b> Unzip it into <code>%LOCALAPPDATA%\Programs\Flight Deck Suite\Ramp</code>, then start <b>Ramp.exe</b>.</div><details><summary>What's new</summary><ul><li>A smoother look: pages fade in, buttons answer with a small press, switches slide and colours ease instead of jumping. Nothing lifts, bounces or loops. The same aircraft, stands and settings.</li></ul><p class="every"><a href="whats-new.html#ramp">Every version</a></p></details></div>
     <div class="pk soon"><div class="hd"><span class="ring" style="width:42px;height:42px"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><use href="#i-view"/></svg></span><div class="w"><div class="nm">Vantage</div><div class="s">cameras, sound and feel</div></div><span class="btn" aria-disabled="true">Coming soon</span></div></div>
     <p class="ck">Each package's SHA-256 checksum is listed in <code>CHECKSUMS.txt</code> beside it, so a download can be checked before it's opened. What each app needs is explained in <a href="before-you-start.html">Before you start</a>, and every version's changes in <a href="whats-new.html">What's new</a>.</p>
   </div>
@@ -549,5 +614,14 @@ mark.hl{background:rgba(192,160,98,.30);color:inherit;border-radius:2px;padding:
     <g id="i-gate"><path d="M3 20V9h8v11"/><path d="M11 12h6.5l3 2.5"/><path d="M3 20h18"/><path d="M6 12h2"/></g>
   </defs>
 </svg>
+<script>
+(function(){var d=document,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var els=[].slice.call(d.querySelectorAll("main section .shead,main .tiles>*,main .how>*,main .band,main .apps-grid>*,main .trio>*,main .grades")),
+shots=[].slice.call(d.querySelectorAll(".shot"));function on(e){e.classList.add("on");if(e.classList.contains("shot"))setTimeout(function(){e.classList.add("done")},3400)}
+if(rm||!("IntersectionObserver" in window)){els.forEach(on);shots.forEach(on);return}
+els.forEach(function(e){var k=[].indexOf.call(e.parentNode.children,e);e.classList.add("fds-rv");e.style.setProperty("--d",Math.min(k,4)*60+"ms")});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){on(x.target);io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+els.concat(shots).forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>

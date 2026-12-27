@@ -1,16 +1,24 @@
 {
  "v": 1,
  "manager": {
-  "version": "0.1.6",
-  "date": "2026-12-22",
-  "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.6/FlightDeckManager-Setup.exe",
-  "sha256": "19d1f4e650e139f7c5afef05f9527cde07a3458f994eafda1d99035d08f1f95b",
-  "size": 1294848,
+  "version": "0.1.7",
+  "date": "2026-12-27",
+  "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/manager-0.1.7/FlightDeckManager-Setup.exe",
+  "sha256": "d21ec23133dc8564b36ce2692214a970fa94c02318d0826bf3cd371b535d8632",
+  "size": 1298432,
   "notes": [
-   "Uninstalling Flight Deck Manager now removes its program folder, even when the last message stays open for a while. Until 0.1.5 the folder could be left behind.",
-   "Nothing else changes: your apps, updates and settings are as before."
+   "A smoother look: pages fade in, buttons answer with a small press, switches slide and colours ease instead of jumping. Nothing lifts, bounces or loops, and it all stops if Windows asks for less motion.",
+   "The Welcome page comes in gently on the first start. Your apps, updates and settings are as before."
   ],
   "history": [
+   {
+    "version": "0.1.7",
+    "date": "2026-12-27",
+    "notes": [
+     "A smoother look: pages fade in, buttons answer with a small press, switches slide and colours ease instead of jumping. Nothing lifts, bounces or loops, and it all stops if Windows asks for less motion.",
+     "The Welcome page comes in gently on the first start. Your apps, updates and settings are as before."
+    ]
+   },
    {
     "version": "0.1.6",
     "date": "2026-12-22",
@@ -79,13 +87,13 @@
    "sub": "with Playback and Hangar",
    "desc": "Logs every flight by itself, with an accurate landing rate, landing replays, the Logbook site and Share my flight.",
    "status": "available",
-   "version": "4.19",
-   "date": "2026-12-25",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.19/Logbook-4.19.zip",
-   "sha256": "757b7b6b9eb5dd5505833315d1616c8eaf3f63c0daa08e01586d71f1eb79858c",
-   "size": 13921001,
+   "version": "4.20",
+   "date": "2026-12-27",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/logbook-4.20/Logbook-4.20.zip",
+   "sha256": "2c744a9f7f78297a0d6493abd4d0543eae33dcee5f75656564a768b1124222d4",
+   "size": 13925922,
    "notes": [
-    "Light-aircraft trips get a page of their own, Exploring: a detailed map with terrain, contours, peaks and names, and every landing you made. They stay out of Career; their time still counts in your hours."
+    "A smoother look on the Logbook site, Hangar, Replays, Exploring and the window: pages fade in, buttons answer with a small press, switches slide. The share page comes in card by card."
    ],
    "needs": [
     {
@@ -106,6 +114,13 @@
    "icon": "book",
    "start": "msfs",
    "history": [
+    {
+     "version": "4.20",
+     "date": "2026-12-27",
+     "notes": [
+      "A smoother look on the Logbook site, Hangar, Replays, Exploring and the window: pages fade in, buttons answer with a small press, switches slide. The share page comes in card by card."
+     ]
+    },
     {
      "version": "4.19",
      "date": "2026-12-25",
@@ -191,13 +206,13 @@
    "sub": "airliners at the empty gates",
    "desc": "Parks airliners on empty stands in the right airlines for each airport, and keeps your gate and VATSIM pilots' stands clear.",
    "status": "available",
-   "version": "0.3.4",
-   "date": "2026-12-13",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.4/Ramp-0.3.4.zip",
-   "sha256": "d36e8c90bfc76f64eca4933d8072e10e1a95666e6bb620a6dc7fa0608db640da",
-   "size": 2580578,
+   "version": "0.3.5",
+   "date": "2026-12-27",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/ramp-0.3.5/Ramp-0.3.5.zip",
+   "sha256": "c3467dc7c8c709c4c460bb684f3ed8e866140167ca192bcafdccf486a9ae48f7",
+   "size": 2581496,
    "notes": [
-    "No more parked aircraft sunk into the ground at the arrival airport: aircraft placed from far away are placed again once on the loaded ground, one a second, out of view and never on final."
+    "A smoother look: pages fade in, buttons answer with a small press, switches slide and colours ease instead of jumping. Nothing lifts, bounces or loops. The same aircraft, stands and settings."
    ],
    "needs": [
     {
@@ -221,6 +236,13 @@
    "icon": "plane",
    "start": "msfs",
    "history": [
+    {
+     "version": "0.3.5",
+     "date": "2026-12-27",
+     "notes": [
+      "A smoother look: pages fade in, buttons answer with a small press, switches slide and colours ease instead of jumping. Nothing lifts, bounces or loops. The same aircraft, stands and settings."
+     ]
+    },
     {
      "version": "0.3.4",
      "date": "2026-12-13",
@@ -265,13 +287,13 @@
    "sub": "vPilot on your phone",
    "desc": "A vPilot plugin and an iPhone and iPad app: ATC messages, the connection, a live map and alerts, in your pocket.",
    "status": "available",
-   "version": "6.11",
-   "date": "2026-12-23",
-   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.11/Squawk-6.11.zip",
-   "sha256": "83690fffec12a7187b01b2751f48c5a55c045ccc626e82a8ee01d32931690a17",
-   "size": 713392,
+   "version": "6.12",
+   "date": "2026-12-27",
+   "url": "https://github.com/mcsyme11-byte/Flight-Suite-Releases/releases/download/squawk-6.12/Squawk-6.12.zip",
+   "sha256": "b2db36b8d5089f4cf88b62e5853756665c23b7ec68b1caed8fa404b0025c68c9",
+   "size": 714581,
    "notes": [
-    "After a turnaround, the landing card on the Flight page makes way for the next flight (5 minutes after parking, after the MSFS menus, with another aircraft or a new plan from that airport). Loading another aircraft while connected shows that VATSIM still has the old type code."
+    "A smoother look: tabs fade in, messages settle into place without bouncing, and the connected dot pulses three times, then stays lit. It all stops if your iPhone or iPad is set to reduce motion."
    ],
    "needs": [
     {
@@ -294,6 +316,13 @@
    "icon": "phone",
    "start": "vpilot",
    "history": [
+    {
+     "version": "6.12",
+     "date": "2026-12-27",
+     "notes": [
+      "A smoother look: tabs fade in, messages settle into place without bouncing, and the connected dot pulses three times, then stays lit. It all stops if your iPhone or iPad is set to reduce motion."
+     ]
+    },
     {
      "version": "6.11",
      "date": "2026-12-23",
